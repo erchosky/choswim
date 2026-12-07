@@ -1,5 +1,10 @@
 # ChooseSwim
 
+La idea es hacer algo más entretenido que llevar una lista de los metros que has nadado. Aquí registras tus entrenos, los tiempos, los estilos y cómo te has sentido, y todo eso se convierte en progreso dentro de la app.
+
+Tiene niveles, retos, rankings entre amigos y recorridos que te ayudan a hacerte una idea de las distancias. También incluye un entrenador con IA y una app auxiliar para importar entrenamientos del Apple Watch.
+
+
 Registro de entrenamientos de natación con distancia, tiempos, estilos y sensaciones. Los metros se convierten en experiencia, retos y recorridos para seguir la evolución de cada sesión.
 
 Incluye una PWA, clasificación privada entre amigos, entrenador con IA y una aplicación auxiliar para importar sesiones desde HealthKit. Los puntos oficiales se calculan en el servidor.
