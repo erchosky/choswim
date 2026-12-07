@@ -13,6 +13,10 @@ Incluye una PWA, clasificación privada entre amigos, entrenador con IA y una ap
 
 ---
 
+## Por dónde empezaría
+
+Un buen primer recorrido es apuntar un entreno ficticio de 500 metros, repartirlo por estilos y mirar cómo cambia el progreso. Para trastear con datos de prueba, dejé explicado el arranque con los emuladores de Firebase. La importación desde Apple Watch tiene sus propios pasos.
+
 ## Funciones principales
 - Sesiones con distancia, tiempos, estilo, intensidad y sensaciones.
 - XP, rangos de Bronce a Poseidón, rachas, trofeos, jefes semanales y retos.
