@@ -181,4 +181,4 @@ La seguridad real está en `firestore.rules` y en las Cloud Functions. Las guard
 
 ## Historial
 
-Cambios en [CHANGELOG.md](CHANGELOG.md). El informe del archivado original está en [docs/ARCHIVE_REPORT.md](docs/ARCHIVE_REPORT.md).
+Cambios en [CHANGELOG.md](CHANGELOG.md).

@@ -40,4 +40,4 @@
 
 ## 1.0.0 - 2026-07-22
 
-Versión archivada original. Ver [docs/ARCHIVE_REPORT.md](docs/ARCHIVE_REPORT.md).
+Versión archivada original.
