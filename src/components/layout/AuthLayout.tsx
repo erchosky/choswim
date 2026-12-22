@@ -7,7 +7,7 @@ export function AuthLayout() {
         <div className="mb-6 text-center">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-lg bg-app-accent text-xl font-black text-app-bg">CS</div>
           <h1 className="mt-4 text-3xl font-black text-app-text">ChooseSwim</h1>
-          <p className="text-sm text-app-muted">Rankeds privados de natacion.</p>
+          <p className="text-sm text-app-muted">Rankeds privados de natación.</p>
         </div>
         <Outlet />
       </div>

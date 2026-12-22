@@ -11,7 +11,6 @@ export function GeoProgressCard({ session, routes = [] }: { session?: Partial<Sw
     <Card>
       <div className="flex items-center gap-2 text-app-accent"><MapPinned size={20} /><strong>Hoy has llegado hasta...</strong></div>
       <p className="mt-3 text-sm text-app-muted">{meaning.geoProgress.message}</p>
-      <p className="mt-2 text-sm text-app-muted">Punto virtual: {meaning.geoProgress.virtualPoint.lat}, {meaning.geoProgress.virtualPoint.lng}</p>
       <div className="mt-4">
         <ProgressBar value={meaning.routeProgress.progressPercent} label={`${meaning.routeProgress.routeName}: faltan ${meaning.routeProgress.remainingMeters.toLocaleString('es-ES')}m`} />
       </div>

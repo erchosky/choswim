@@ -7,6 +7,7 @@ import { formatPace } from '../../domain/swimming/metrics';
 import { useLatestLeaderboard, useUserSessions } from '../../services/queries';
 import { useAuthStore } from '../../store/authStore';
 import type { LeaderboardEntry } from '../../types/models';
+import { plural } from '../../shared/constants/labels';
 
 export function LeaderboardPage() {
   const { profile } = useAuthStore();
@@ -40,9 +41,9 @@ export function LeaderboardPage() {
       <header>
         <p className="text-sm font-semibold uppercase text-app-accent">Ranking privado</p>
         <h1 className="mt-1 text-3xl font-black text-app-text">Clasificación</h1>
-        <p className="mt-2 text-sm text-app-muted">Puntuación ponderada: XP semanal, metros, sesiones, racha, constancia y mejora. Preparado para semanal, mensual e histórico.</p>
+        <p className="mt-2 text-sm text-app-muted">Puntuación ponderada: XP semanal, metros, sesiones, racha, constancia y mejora.</p>
       </header>
-      <ErrorBanner error={leaderboardQuery.error} fallback="No se pudo cargar el snapshot del ranking." />
+      <ErrorBanner error={leaderboardQuery.error} fallback="No se pudo cargar la clasificación." />
       <ErrorBanner error={sessionsQuery.error} fallback="No se pudieron cargar tus sesiones." />
       <div className="grid gap-3">
         {rows.map((row, index) => (
@@ -52,8 +53,8 @@ export function LeaderboardPage() {
               <strong className="text-app-text">{row.displayName}</strong>
               <span>{row.weeklyMeters}m</span>
               <span>{row.weeklyXP} XP</span>
-              <span>{row.sessions} sesiones</span>
-              <span>{row.streak} racha</span>
+              <span>{plural(row.sessions, 'sesión', 'sesiones')}</span>
+              <span>{plural(row.streak, 'día', 'días')} de racha</span>
               <span>{formatPace(row.bestPace)}</span>
             </div>
           </Card>

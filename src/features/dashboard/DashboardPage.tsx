@@ -22,6 +22,7 @@ import { formatPace } from '../../domain/swimming/metrics';
 import { useDistanceRoutes, useUserSessions } from '../../services/queries';
 import { useAuthStore } from '../../store/authStore';
 import { SessionMeaningCard } from '../session-meaning/components/SessionMeaningCard';
+import { plural } from '../../shared/constants/labels';
 
 const DashboardChart = lazy(() => import('./DashboardChart').then((module) => ({ default: module.DashboardChart })));
 
@@ -101,9 +102,9 @@ export function DashboardPage() {
       <ErrorBanner error={sessionsQuery.error} fallback="No se pudieron cargar las sesiones." />
       <ErrorBanner error={routesQuery.error} fallback="No se pudieron cargar las rutas de distancia." />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Metros hoy" value={`${stats.metersToday}m`} icon={<Waves size={20} />} />
-        <StatCard label="Semana" value={`${stats.metersWeek}m`} hint={`${stats.sessionsWeek} sesiones`} icon={<Target size={20} />} />
+        <StatCard label="Semana" value={`${stats.metersWeek}m`} hint={plural(stats.sessionsWeek, 'sesión', 'sesiones')} icon={<Target size={20} />} />
         <StatCard label="Nivel de cuenta" value={`Nivel ${accountLevel.level}`} hint={`${accountLevel.progressPercent}% al siguiente`} icon={<Zap size={20} />} />
         <StatCard label="Apple Watch" value={`${importedSessions}`} hint="sesiones importadas recientes" icon={<Medal size={20} />} />
       </section>
@@ -119,13 +120,13 @@ export function DashboardPage() {
             </div>
             <div className="rounded-lg border border-app-line bg-app-bg/45 p-3">
               <p className="text-xs font-semibold uppercase text-app-muted">Racha</p>
-              <p className="mt-2 text-2xl font-black text-app-text">{streak.streakDays || profile.streakDays || 0} días</p>
+              <p className="mt-2 text-2xl font-black text-app-text">{plural(streak.streakDays || profile.streakDays || 0, 'día', 'días')}</p>
               <p className="mt-1 text-xs text-app-muted">{streak.message}</p>
             </div>
             <div className="rounded-lg border border-app-line bg-app-bg/45 p-3">
               <p className="text-xs font-semibold uppercase text-app-muted">Duelo contra colega</p>
               <p className="mt-2 text-2xl font-black text-app-text">{stats.metersWeek >= profile.weeklyTargetMeters ? 'Vas arriba' : 'Puedes remontar'}</p>
-              <p className="mt-1 text-xs text-app-muted">Comparativa privada preparada para snapshot real.</p>
+              <p className="mt-1 text-xs text-app-muted">Compárate en la clasificación privada.</p>
             </div>
             <div className="rounded-lg border border-app-line bg-app-bg/45 p-3">
               <p className="text-xs font-semibold uppercase text-app-muted">Siguiente desbloqueo</p>
@@ -206,7 +207,7 @@ export function DashboardPage() {
 
         <div className="space-y-4">
           <Card>
-            <div className={`rounded-lg bg-gradient-to-br ${rank.token} p-4 text-app-bg`}>
+            <div className={`rounded-lg bg-gradient-to-br ${rank.token} p-4 text-ink`}>
               <p className="text-xs font-black uppercase">Rango actual</p>
               <h2 className="mt-1 text-3xl font-black">{rank.name}</h2>
               <p className="mt-2 text-sm font-semibold">{rank.description}</p>
@@ -216,7 +217,7 @@ export function DashboardPage() {
             </div>
           </Card>
           <StatCard label="Tiempo total" value={`${Math.round(profile.totalActiveMinutes ?? stats.totalMinutes)} min`} icon={<Clock size={20} />} />
-          <StatCard label="Racha" value={`${profile.streakDays ?? 0} días`} icon={<Flame size={20} />} />
+          <StatCard label="Racha" value={plural(profile.streakDays ?? 0, 'día', 'días')} icon={<Flame size={20} />} />
           <StatCard label="Duelo privado" value={stats.metersWeek >= profile.weeklyTargetMeters ? 'Vas líder' : 'Apretar'} hint="Comparativa base contra tu meta/colega" icon={<Shield size={20} />} />
         </div>
       </section>

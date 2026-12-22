@@ -11,7 +11,7 @@ export function Button({ className, variant = 'primary', icon, children, ...prop
     primary: 'bg-app-accent text-app-bg hover:brightness-110',
     secondary: 'bg-app-surface text-app-text border border-app-line hover:border-app-accent',
     ghost: 'bg-transparent text-app-muted hover:bg-app-surface/70',
-    danger: 'bg-app-danger text-app-text hover:brightness-110'
+    danger: 'bg-app-danger text-app-bg hover:brightness-110'
   };
   return (
     <button

@@ -17,6 +17,23 @@ export function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: 
   });
 }
 
+const authMessages: Record<string, string> = {
+  'auth/invalid-credential': 'El email o la contraseña no son correctos.',
+  'auth/user-not-found': 'El email o la contraseña no son correctos.',
+  'auth/wrong-password': 'El email o la contraseña no son correctos.',
+  'auth/invalid-email': 'Ese email no parece válido.',
+  'auth/email-already-in-use': 'Ya hay una cuenta con ese email. Prueba a entrar o a recuperar la contraseña.',
+  'auth/weak-password': 'La contraseña es demasiado corta. Usa al menos 8 caracteres.',
+  'auth/too-many-requests': 'Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.',
+  'auth/network-request-failed': 'No hay conexión con el servidor. Revisa tu red y vuelve a probar.'
+};
+
+/** Mensaje de acceso o registro en español, sin el código interno de Firebase. */
+export function toAuthError(error: unknown, fallback: string): string {
+  const code = (error as { code?: string } | undefined)?.code ?? '';
+  return authMessages[code] ?? fallback;
+}
+
 export function toVisibleError(error: unknown, fallback: string): string {
   if (error instanceof TimeoutError) return error.message;
   if (isFirestoreIndexError(error)) {

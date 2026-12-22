@@ -8,6 +8,7 @@ import { getBossProgress, WEEKLY_BOSSES } from '../../domain/gamification/bosses
 import { aggregateStats } from '../../domain/stats/userStats';
 import { useUserSessions } from '../../services/queries';
 import { useAuthStore } from '../../store/authStore';
+import { plural } from '../../shared/constants/labels';
 
 export function AchievementsPage() {
   const { profile } = useAuthStore();
@@ -30,8 +31,8 @@ export function AchievementsPage() {
 
       <section className="grid gap-4 md:grid-cols-3">
         <Card><Badge>Trofeos</Badge><p className="mt-3 text-3xl font-black text-app-text">{trophies.filter((trophy) => trophy.unlocked).length}/{trophies.length}</p></Card>
-        <Card><Badge>Medallas</Badge><p className="mt-3 text-3xl font-black text-app-text">Temporada activa</p><p className="mt-1 text-sm text-app-muted">Top semanal, mensual, mejora y constancia preparados para snapshots.</p></Card>
-        <Card><Badge>Racha</Badge><p className="mt-3 text-3xl font-black text-app-text">{profile.streakDays ?? 0} días</p><p className="mt-1 text-sm text-app-muted">Bonus XP activo al registrar sesiones consecutivas.</p></Card>
+        <Card><Badge>Medallas</Badge><p className="mt-3 text-3xl font-black text-app-text">Temporada activa</p><p className="mt-1 text-sm text-app-muted">Suma metros, sesiones y constancia para subir en la clasificación.</p></Card>
+        <Card><Badge>Racha</Badge><p className="mt-3 text-3xl font-black text-app-text">{plural(profile.streakDays ?? 0, 'día', 'días')}</p><p className="mt-1 text-sm text-app-muted">Bonus XP activo al registrar sesiones consecutivas.</p></Card>
       </section>
 
       <section className="grid gap-4 xl:grid-cols-4">

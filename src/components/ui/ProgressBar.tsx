@@ -6,7 +6,7 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
         <span>{label}</span>
         <span>{clamped}%</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-app-bg">
+      <div className="h-2 overflow-hidden rounded-full bg-app-bg" role="progressbar" aria-label={label} aria-valuenow={clamped} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full bg-gradient-to-r from-app-accent to-app-good" style={{ width: `${clamped}%` }} />
       </div>
     </div>

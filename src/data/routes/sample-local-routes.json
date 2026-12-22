@@ -1,7 +1,7 @@
 [
   {
     "id": "sol-palacio-real",
-    "name": "Puerta del Sol -> Palacio Real",
+    "name": "Puerta del Sol → Palacio Real",
     "description": "Ruta urbana de ejemplo (~1 km) para convertir una sesión corta en avance real por Madrid.",
     "startCoords": { "lat": 40.4169, "lng": -3.7035 },
     "endCoords": { "lat": 40.418, "lng": -3.7143 },
@@ -14,7 +14,7 @@
   },
   {
     "id": "sol-retiro",
-    "name": "Puerta del Sol -> Parque del Retiro",
+    "name": "Puerta del Sol → Parque del Retiro",
     "description": "Ruta media para sesiones de resistencia.",
     "startCoords": { "lat": 40.4169, "lng": -3.7035 },
     "endCoords": { "lat": 40.42, "lng": -3.6887 },

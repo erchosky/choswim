@@ -1,23 +1,45 @@
 # ChooseSwim
 
+**Los metros que nadas, convertidos en niveles, retos y piques con amigos.**
+
+![Panel de ChooseSwim con metros, misión del día, racha y rango](docs/capturas/panel.webp)
+
+| Estado | Dónde funciona | Hecho con |
+| --- | --- | --- |
+| 🚬 Sin terminar | Navegador, instalable como app; importador para iPhone | React, TypeScript, Firebase y SwiftUI |
+
 La idea es hacer algo más entretenido que llevar una lista de los metros que has nadado. Aquí registras tus entrenos, los tiempos, los estilos y cómo te has sentido, y todo eso se convierte en progreso dentro de la app.
 
 Tiene niveles, retos, rankings entre amigos y recorridos que te ayudan a hacerte una idea de las distancias. También incluye un entrenador con IA y una app auxiliar para importar entrenamientos del Apple Watch.
 
+[Así se ve](#así-se-ve) · [Qué puedes hacer](#qué-puedes-hacer) · [Por dónde empezaría](#por-dónde-empezaría) · [Cómo arrancarlo](#cómo-arrancarlo) · [Variables de entorno](#variables-de-entorno) · [Comandos disponibles](#comandos-disponibles) · [Lo que queda pendiente](#lo-que-queda-pendiente) · [Con qué está hecho](#con-qué-está-hecho)
 
-Registro de entrenamientos de natación con distancia, tiempos, estilos y sensaciones. Los metros se convierten en experiencia, retos y recorridos para seguir la evolución de cada sesión.
+## Así se ve
 
-Incluye una PWA, clasificación privada entre amigos, entrenador con IA y una aplicación auxiliar para importar sesiones desde HealthKit. Los puntos oficiales se calculan en el servidor.
+**Entrenos**
 
-[Funciones principales](#funciones-principales) · [Tecnologías](#tecnologías) · [Cómo ponerlo en marcha](#cómo-ponerlo-en-marcha) · [Variables de entorno](#variables-de-entorno) · [Comandos disponibles](#comandos-disponibles) · [Estructura](#estructura)
+![Historial de entrenos con ritmo, XP y puntuación](docs/capturas/entrenos.webp)
 
----
+**Retos**
 
-## Por dónde empezaría
+![Retos semanales y de larga distancia](docs/capturas/retos.webp)
 
-Un buen primer recorrido es apuntar un entreno ficticio de 500 metros, repartirlo por estilos y mirar cómo cambia el progreso. Para trastear con datos de prueba, dejé explicado el arranque con los emuladores de Firebase. La importación desde Apple Watch tiene sus propios pasos.
+**Registrar un entreno**
 
-## Funciones principales
+![Formulario para registrar un entreno](docs/capturas/nuevo-entreno.webp)
+
+**Tema claro**
+
+![Panel en tema claro](docs/capturas/panel-claro.webp)
+
+**En el móvil**
+
+<img src="docs/capturas/menu.webp" alt="Menú con todas las secciones en el móvil" width="300">
+
+*Capturas con un usuario ficticio y seis entrenos de prueba en los emuladores locales de Firebase.*
+
+## Qué puedes hacer
+
 - Sesiones con distancia, tiempos, estilo, intensidad y sensaciones.
 - XP, rangos de Bronce a Poseidón, rachas, trofeos, jefes semanales y retos.
 - Clasificación privada entre amigos.
@@ -27,19 +49,11 @@ Un buen primer recorrido es apuntar un entreno ficticio de 500 metros, repartirl
 
 Los puntos y las estadísticas oficiales los calcula el servidor con Cloud Functions. El navegador no puede sacarse XP de la manga.
 
-## Tecnologías
+## Por dónde empezaría
 
-| Parte | Tecnología |
-| --- | --- |
-| Web | React 19, TypeScript, Vite 8, React Router 8, Tailwind CSS 4 |
-| Datos en el cliente | TanStack Query, Zustand, React Hook Form, Zod 4 |
-| Backend | Firebase Auth, Firestore, Cloud Functions (Node.js 24), Hosting |
-| IA | OpenAI, llamado solo desde Cloud Functions |
-| PWA | vite-plugin-pwa (Workbox) |
-| iOS | SwiftUI, Swift 6, HealthKit, Firebase iOS SDK 12 |
-| Tests | Vitest, Testing Library, test runner de Node y emulador de Firestore |
+Un buen primer recorrido es apuntar un entreno ficticio de 500 metros, repartirlo por estilos y mirar cómo cambia el progreso. Para trastear con datos de prueba, dejé explicado el arranque con los emuladores de Firebase. La importación desde Apple Watch tiene sus propios pasos.
 
-## Cómo ponerlo en marcha
+## Cómo arrancarlo
 
 ### 1. Requisitos
 
@@ -149,7 +163,26 @@ Nunca pongas secretos en variables `VITE_`: acaban dentro del JavaScript públic
 | `npm run seed:emulator` / `npm run seed` | Datos base en el emulador / en tu proyecto. |
 | `npm run deploy:indexes` | Despliega los índices de Firestore. |
 
-## Estructura
+## Lo que queda pendiente
+
+- El ranking se actualiza cuando un administrador ejecuta `updateLeaderboardSnapshot` (no hay tarea programada).
+- App Check está documentado ([docs/app-check.md](docs/app-check.md)) pero no activado.
+- Duelos, notificaciones y el panel de administración completo están en el [roadmap](docs/roadmap.md).
+- La importación de HealthKit necesita probarse en un iPhone real con tu propio proyecto de Firebase.
+
+## Con qué está hecho
+
+| Parte | Tecnología |
+| --- | --- |
+| Web | React 19, TypeScript, Vite 8, React Router 8, Tailwind CSS 4 |
+| Datos en el cliente | TanStack Query, Zustand, React Hook Form, Zod 4 |
+| Backend | Firebase Auth, Firestore, Cloud Functions (Node.js 24), Hosting |
+| IA | OpenAI, llamado solo desde Cloud Functions |
+| PWA | vite-plugin-pwa (Workbox) |
+| iOS | SwiftUI, Swift 6, HealthKit, Firebase iOS SDK 12 |
+| Tests | Vitest, Testing Library, test runner de Node y emulador de Firestore |
+
+## Cómo está organizado
 
 ```text
 src/
@@ -171,13 +204,6 @@ docs/             Arquitectura, seguridad, PWA, App Check, roadmap
 ```
 
 La seguridad real está en `firestore.rules` y en las Cloud Functions. Las guardas de React solo controlan la navegación.
-
-## Lo que queda pendiente
-
-- El ranking se actualiza cuando un administrador ejecuta `updateLeaderboardSnapshot` (no hay tarea programada).
-- App Check está documentado ([docs/app-check.md](docs/app-check.md)) pero no activado.
-- Duelos, notificaciones y el panel de administración completo están en el [roadmap](docs/roadmap.md).
-- La importación de HealthKit necesita probarse en un iPhone real con tu propio proyecto de Firebase.
 
 ## Historial
 

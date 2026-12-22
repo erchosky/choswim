@@ -39,12 +39,12 @@ export function OnboardingPage() {
         <h1 className="mt-2 text-3xl font-black text-app-text">Configura tu perfil de agua</h1>
       </div>
       {authError ? (
-        <div className="mb-4 rounded-lg border border-gold/40 bg-gold/10 p-4 text-sm text-amber-100">
+        <div className="mb-4 rounded-lg border border-app-warn/40 bg-app-warn/10 p-4 text-sm text-app-warn">
           {authError}
         </div>
       ) : null}
       {error ? (
-        <div className="mb-4 rounded-lg border border-coral/40 bg-coral/10 p-4 text-sm text-rose-100">
+        <div className="mb-4 rounded-lg border border-app-danger/40 bg-app-danger/10 p-4 text-sm text-app-danger">
           {error}
         </div>
       ) : null}

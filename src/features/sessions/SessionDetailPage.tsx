@@ -54,8 +54,8 @@ export function SessionDetailPage() {
       await updateSession(id, values);
       invalidateSessions(id);
     } catch (submitError) {
-      logErrorOnce('[sessionDetail] No se pudo actualizar la sesion', submitError);
-      setError(toVisibleError(submitError, 'No se pudo actualizar la sesion.'));
+      logErrorOnce('[sessionDetail] No se pudo actualizar la sesión', submitError);
+      setError(toVisibleError(submitError, 'No se pudo actualizar la sesión.'));
     } finally {
       setSaving(false);
     }
@@ -71,8 +71,8 @@ export function SessionDetailPage() {
       invalidateSessions();
       navigate('/sessions');
     } catch (deleteError) {
-      logErrorOnce('[sessionDetail] No se pudo eliminar la sesion', deleteError);
-      setError(toVisibleError(deleteError, 'No se pudo eliminar la sesion.'));
+      logErrorOnce('[sessionDetail] No se pudo eliminar la sesión', deleteError);
+      setError(toVisibleError(deleteError, 'No se pudo eliminar la sesión.'));
       setDeleting(false);
     }
   }

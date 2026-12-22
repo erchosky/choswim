@@ -1,5 +1,14 @@
 # Changelog
 
+## Sin publicar
+
+- Móvil: el botón «Más» da acceso a las ocho secciones, el tema y la salida que antes no se podían abrir.
+- Registrar un entreno: los datos necesarios a la vista y las sensaciones en un desplegable opcional.
+- Colores, foco de teclado y contraste revisados en tema claro y oscuro; se respeta el movimiento reducido.
+- Los errores de acceso se explican en español en vez de mostrar el código de Firebase.
+- `npm run seed:emulator` funciona en una instalación limpia: faltaba `firebase-admin`.
+- Tildes, plurales y textos internos corregidos.
+
 ## 1.1.0 - 2026-09-29
 
 ### Actualizado

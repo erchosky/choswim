@@ -4,7 +4,7 @@ import { Dumbbell, Save, Sparkles, Waves } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { FieldError, Input, Label, Select, Textarea } from '../../components/ui/Field';
-import { estimateCalories, sessionScore } from '../../domain/swimming/metrics';
+import { estimateCalories, formatPace, sessionScore } from '../../domain/swimming/metrics';
 import { poolLengths, sessionGoals, styles, swimSessionSchema, waterWeights, type SwimSessionFormValues } from '../../lib/validators';
 import { sessionGoalLabels, swimStyleLabels, waterWeightsLabels } from '../../shared/constants/labels';
 
@@ -55,7 +55,7 @@ export function SessionForm({
   const restTimeMinutes = Number(restValue || 0);
   const intensity = Number(intensityValue || 0);
   const perceivedEffort = Number(effortValue || 0);
-  const livePace = distance && active ? ((active * 60) / (distance / 100)).toFixed(0) : '--';
+  const livePace = distance && active ? formatPace((active * 60) / (distance / 100)) : '--';
   const liveCalories = estimateCalories({ distanceMeters: distance, activeTimeMinutes: active, weightKg: 75, intensity, waterWeights: waterWeight });
   const liveScore = sessionScore({ totalDistanceMeters: distance, activeTimeMinutes: active, intensity, perceivedEffort, restTimeMinutes });
 
@@ -77,7 +77,7 @@ export function SessionForm({
   return (
     <form className="grid gap-4 md:grid-cols-3" onSubmit={handleSubmit(submit)}>
       <div className="md:col-span-3">
-        <p className="mb-1 block text-xs font-semibold uppercase tracking-wide text-app-muted">Presets rápidos</p>
+        <p className="mb-1.5 block text-sm font-semibold text-app-muted">Rellenar rápido</p>
         <div className="flex flex-wrap gap-2">
           {presets.map((preset) => (
             <Button key={preset.label} type="button" variant="secondary" icon={preset.icon} onClick={() => applyPreset(preset.values)} disabled={submitting}>
@@ -97,21 +97,26 @@ export function SessionForm({
       <div><Label htmlFor="session-goal">Objetivo</Label><Select id="session-goal" {...register('goal')}>{sessionGoals.map((goal) => <option key={goal} value={goal}>{sessionGoalLabels[goal]}</option>)}</Select></div>
       <div><Label htmlFor="session-intensity">Intensidad 1-10</Label><Input id="session-intensity" type="number" min={1} max={10} {...register('intensity')} /><FieldError message={errors.intensity?.message} /></div>
       <div><Label htmlFor="session-perceivedEffort">Esfuerzo 1-10</Label><Input id="session-perceivedEffort" type="number" min={1} max={10} {...register('perceivedEffort')} /><FieldError message={errors.perceivedEffort?.message} /></div>
-      <div><Label htmlFor="session-waterWeights">Pesas acuáticas</Label><Select id="session-waterWeights" {...register('waterWeights')}>{waterWeights.map((value) => <option key={value} value={value}>{waterWeightsLabels[value]}</option>)}</Select></div>
-      <div><Label htmlFor="session-fatigue">Fatiga</Label><Input id="session-fatigue" type="number" min={1} max={10} {...register('fatigue')} /><FieldError message={errors.fatigue?.message} /></div>
-      <div><Label htmlFor="session-moodBefore">Antes</Label><Input id="session-moodBefore" {...register('moodBefore')} placeholder="cansado, fuerte..." /></div>
-      <div><Label htmlFor="session-moodAfter">Despues</Label><Input id="session-moodAfter" {...register('moodAfter')} placeholder="ligero, reventado..." /></div>
-      <div className="md:col-span-3"><Label htmlFor="session-breathFeeling">Respiracion</Label><Input id="session-breathFeeling" {...register('breathFeeling')} placeholder="estable, agitada, controlada..." /></div>
-      <div className="md:col-span-3"><Label htmlFor="session-painNotes">Dolor o molestias</Label><Input id="session-painNotes" {...register('painNotes')} placeholder="si hay dolor fuerte, para y consulta a un profesional" /></div>
-      <div className="md:col-span-3"><Label htmlFor="session-notes">Notas</Label><Textarea id="session-notes" {...register('notes')} /></div>
+      <details className="rounded-lg border border-app-line md:col-span-3">
+        <summary className="cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold text-app-text">Sensaciones y notas <span className="font-normal text-app-muted">(opcional)</span></summary>
+        <div className="grid gap-4 border-t border-app-line p-4 md:grid-cols-3">
+          <div><Label htmlFor="session-waterWeights">Pesas acuáticas</Label><Select id="session-waterWeights" {...register('waterWeights')}>{waterWeights.map((value) => <option key={value} value={value}>{waterWeightsLabels[value]}</option>)}</Select></div>
+          <div><Label htmlFor="session-fatigue">Fatiga</Label><Input id="session-fatigue" type="number" min={1} max={10} {...register('fatigue')} /><FieldError message={errors.fatigue?.message} /></div>
+          <div><Label htmlFor="session-moodBefore">Antes</Label><Input id="session-moodBefore" {...register('moodBefore')} placeholder="cansado, fuerte..." /></div>
+          <div><Label htmlFor="session-moodAfter">Después</Label><Input id="session-moodAfter" {...register('moodAfter')} placeholder="ligero, reventado..." /></div>
+          <div className="md:col-span-3"><Label htmlFor="session-breathFeeling">Respiración</Label><Input id="session-breathFeeling" {...register('breathFeeling')} placeholder="estable, agitada, controlada..." /></div>
+          <div className="md:col-span-3"><Label htmlFor="session-painNotes">Dolor o molestias</Label><Input id="session-painNotes" {...register('painNotes')} placeholder="si hay dolor fuerte, para y consulta a un profesional" /></div>
+          <div className="md:col-span-3"><Label htmlFor="session-notes">Notas</Label><Textarea id="session-notes" {...register('notes')} /></div>
+        </div>
+      </details>
       <div className="grid gap-3 rounded-lg border border-app-line bg-app-bg/55 p-3 text-sm text-app-muted md:col-span-3 sm:grid-cols-4">
-        <div><span>Ritmo</span><strong className="mt-1 block text-app-text">{livePace}s / 100m</strong></div>
+        <div><span>Ritmo</span><strong className="mt-1 block text-app-text">{livePace}</strong></div>
         <div><span>Calorías estimadas</span><strong className="mt-1 block text-app-text">{liveCalories} kcal</strong></div>
-        <div><span>Score sesión</span><strong className="mt-1 block text-app-text">{liveScore}/100</strong></div>
+        <div><span>Puntuación</span><strong className="mt-1 block text-app-text">{liveScore}/100</strong></div>
         <div className="flex flex-wrap items-end gap-2"><Badge>{waterWeightsLabels[waterWeight]}</Badge>{intensity >= 8 ? <Badge>Intenso</Badge> : null}</div>
       </div>
       <div className="md:col-span-3">
-        <Button disabled={submitting} icon={<Save size={18} />}>{submitLabel}</Button>
+        <Button type="submit" disabled={submitting} icon={<Save size={18} />}>{submitLabel}</Button>
       </div>
     </form>
   );

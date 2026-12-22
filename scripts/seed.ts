@@ -35,7 +35,7 @@ for (const route of DEFAULT_DISTANCE_ROUTES) {
 
 const messages = [
   'Hoy no vienes a mojarte, vienes a sumar XP.',
-  'Ritmo limpio, cabeza fria, metros al banco.',
+  'Ritmo limpio, cabeza fría, metros al banco.',
   'Si hay dolor raro o falta de aire fuerte, paras y consultas. Progresar no es jugar a romperse.',
   'Un entreno serio cuenta aunque no sea perfecto.'
 ];

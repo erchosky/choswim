@@ -6,7 +6,7 @@ export function describeDistance(distanceMeters: number, locations: LocationSymb
 
   if (!closest) {
     return distanceMeters >= 14000
-      ? 'Has completado un cruce serio tipo Marruecos -> Espana.'
+      ? 'Has completado un cruce serio tipo Marruecos → España.'
       : `Has nadado ${distanceMeters.toLocaleString('es-ES')} metros.`;
   }
 

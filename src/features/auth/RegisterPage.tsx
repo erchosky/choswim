@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { UserPlus } from 'lucide-react';
+import { toAuthError } from '../../shared/utils/async';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { FieldError, Input, Label } from '../../components/ui/Field';
@@ -27,7 +28,7 @@ export function RegisterPage() {
       navigate('/onboarding', { replace: true });
     } catch (err) {
       console.error('[auth] register failed', err);
-      setError(err instanceof Error ? err.message : 'No se pudo crear la cuenta');
+      setError(toAuthError(err, 'No se pudo crear la cuenta'));
     }
   }
 
@@ -49,7 +50,7 @@ export function RegisterPage() {
           <Input id="register-password" type="password" autoComplete="new-password" {...register('password')} />
           <FieldError message={errors.password?.message} />
         </div>
-        {error ? <p className="text-sm text-coral" role="alert">{error}</p> : null}
+        {error ? <p className="text-sm text-app-danger" role="alert">{error}</p> : null}
         <Button type="submit" className="w-full" disabled={isSubmitting} icon={<UserPlus size={18} />}>{isSubmitting ? 'Creando cuenta...' : 'Crear perfil'}</Button>
       </form>
       <p className="mt-4 text-center text-sm text-app-muted">Ya tienes cuenta <Link className="font-semibold text-app-accent" to="/login">Entrar</Link></p>

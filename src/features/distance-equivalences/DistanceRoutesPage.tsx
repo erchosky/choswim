@@ -21,7 +21,7 @@ const categoryLabels: Record<DistanceRouteCategory, string> = {
 };
 
 const initialForm: DistanceRouteFormValues = {
-  name: 'Casa -> Piscina',
+  name: 'Casa → Piscina',
   fromLabel: 'Casa',
   toLabel: 'Piscina',
   distanceMeters: 1000,
@@ -98,7 +98,7 @@ export function DistanceRoutesPage() {
       <header>
         <p className="text-sm font-semibold uppercase text-app-accent">Equivalencias</p>
         <h1 className="mt-1 text-3xl font-black text-app-text">Rutas de distancia</h1>
-        <p className="mt-2 max-w-2xl text-sm text-app-muted">Crea rutas manuales para convertir metros nadados en frases comparativas. No usa Google Maps ni Mapbox todavía.</p>
+        <p className="mt-2 max-w-2xl text-sm text-app-muted">Crea rutas manuales para convertir metros nadados en frases comparativas. Tú pones la distancia.</p>
       </header>
 
       <ErrorBanner error={routesQuery.error} fallback="No se pudieron cargar las rutas." />
@@ -143,7 +143,7 @@ export function DistanceRoutesPage() {
           </Card>
 
           {!visibleRoutes.length ? <EmptyState title="Sin rutas" description="Crea tu primera ruta manual para activar equivalencias." /> : visibleRoutes.map((route) => (
-            <Card key={route.id} className={route.isFavorite ? 'border-aqua' : ''}>
+            <Card key={route.id} className={route.isFavorite ? 'border-app-accent' : ''}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">

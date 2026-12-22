@@ -8,22 +8,22 @@ export const BASE_TRAINING_PLANS: TrainingPlan[] = [
     durationWeeks: 6,
     sessionsPerWeek: 3,
     difficulty: 'beginner',
-    progression: ['Base aerobica', 'Intervalos cortos', 'Mayor densidad', 'Descarga activa', 'Bloque fuerte', 'Test final'],
+    progression: ['Base aeróbica', 'Intervalos cortos', 'Mayor densidad', 'Descarga activa', 'Bloque fuerte', 'Test final'],
     sessions: [
       { title: 'Aerobico estable', warmup: '200m suave', main: '8x100m ritmo comodo', cooldown: '100m espalda suave' },
-      { title: 'Intervalos controlados', warmup: '300m tecnica', main: '12x50m vivo con 20s descanso', cooldown: '100m suave' }
+      { title: 'Intervalos controlados', warmup: '300m técnica', main: '12x50m vivo con 20s descanso', cooldown: '100m suave' }
     ]
   },
   {
     id: 'water-muscle-8w',
-    title: 'Musculo en agua',
+    title: 'Músculo en agua',
     objective: 'muscle_gain',
     durationWeeks: 8,
     sessionsPerWeek: 3,
     difficulty: 'intermediate',
-    progression: ['Tecnica con lastre', 'Volumen', 'Series potentes', 'Descarga', 'Bloque mixto', 'Potencia', 'Densidad', 'Test'],
+    progression: ['Técnica con lastre', 'Volumen', 'Series potentes', 'Descarga', 'Bloque mixto', 'Potencia', 'Densidad', 'Test'],
     sessions: [
-      { title: 'Fuerza tecnica', warmup: '250m movilidad', main: '10x50m con pesas ligeras alternando tecnica', cooldown: '150m suave' }
+      { title: 'Fuerza técnica', warmup: '250m movilidad', main: '10x50m con pesas ligeras alternando técnica', cooldown: '150m suave' }
     ]
   },
   {
@@ -35,17 +35,17 @@ export const BASE_TRAINING_PLANS: TrainingPlan[] = [
     difficulty: 'intermediate',
     progression: ['Base', 'Volumen', 'Tempo', 'Descarga', 'Volumen+', 'Umbral', 'Bloque largo', 'Descarga', 'Afinar', 'Test'],
     sessions: [
-      { title: 'Fondo progresivo', warmup: '400m suave', main: '3x500m progresivos', cooldown: '200m tecnica' }
+      { title: 'Fondo progresivo', warmup: '400m suave', main: '3x500m progresivos', cooldown: '200m técnica' }
     ]
   },
   {
     id: 'technique-4w',
-    title: 'Tecnica limpia',
+    title: 'Técnica limpia',
     objective: 'technique',
     durationWeeks: 4,
     sessionsPerWeek: 2,
     difficulty: 'beginner',
-    progression: ['Respiracion', 'Agarre', 'Rolido', 'Integracion'],
+    progression: ['Respiración', 'Agarre', 'Rolido', 'Integración'],
     sessions: [
       { title: 'Drills de control', warmup: '200m suave', main: '12x25m drills + 12x25m nado consciente', cooldown: '100m suave' }
     ]
@@ -57,9 +57,9 @@ export const BASE_TRAINING_PLANS: TrainingPlan[] = [
     durationWeeks: 6,
     sessionsPerWeek: 3,
     difficulty: 'advanced',
-    progression: ['Tecnica rapida', 'Sprints', 'Pace', 'Descarga', 'Bloque fuerte', 'Test 100m'],
+    progression: ['Técnica rápida', 'Sprints', 'Pace', 'Descarga', 'Bloque fuerte', 'Test 100m'],
     sessions: [
-      { title: 'Sprints cortos', warmup: '500m variado', main: '16x25m rapido con recuperacion completa', cooldown: '200m suave' }
+      { title: 'Sprints cortos', warmup: '500m variado', main: '16x25m rápido con recuperación completa', cooldown: '200m suave' }
     ]
   },
   {
@@ -71,7 +71,7 @@ export const BASE_TRAINING_PLANS: TrainingPlan[] = [
     difficulty: 'beginner',
     progression: ['Soltar', 'Movilidad', 'Reentrada'],
     sessions: [
-      { title: 'Soltar carga', warmup: '100m suave', main: '600m continuo facil', cooldown: '100m espalda' }
+      { title: 'Soltar carga', warmup: '100m suave', main: '600m continuo fácil', cooldown: '100m espalda' }
     ]
   }
 ];

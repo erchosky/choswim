@@ -25,7 +25,7 @@ export function calculateRouteProgress(distanceMeters: number, routeDistanceMete
 
 export function formatRouteEquivalent(distanceMeters: number, route: DistanceRoute): RouteProgress {
   const progress = calculateRouteProgress(distanceMeters, route.distanceMeters);
-  const routeLabel = route.name || `${route.fromLabel} -> ${route.toLabel}`;
+  const routeLabel = route.name || `${route.fromLabel} → ${route.toLabel}`;
 
   if (progress.timesCompleted >= 2) {
     return {

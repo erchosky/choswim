@@ -83,7 +83,7 @@ export function SessionsPage() {
         <div className="grid gap-3">
           {filtered.map((session) => (
             <Link key={session.id} to={`/sessions/${session.id}`}>
-              <Card className="transition hover:border-aqua">
+              <Card className="transition hover:border-app-accent">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="font-bold text-app-text">{session.totalDistanceMeters}m · {formatPace(session.pacePer100m)}</p>

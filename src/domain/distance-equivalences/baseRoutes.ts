@@ -4,7 +4,7 @@ export const DEFAULT_DISTANCE_ROUTES: DistanceRoute[] = [
   {
     id: 'seed-casa-piscina',
     userId: 'global',
-    name: 'Casa -> Piscina',
+    name: 'Casa → Piscina',
     fromLabel: 'Casa',
     toLabel: 'Piscina',
     distanceMeters: 1000,

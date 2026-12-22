@@ -2,7 +2,7 @@
   {
     "id": "cruzar-estrecho",
     "name": "Cruzar el Estrecho",
-    "description": "Reto simbólico Marruecos -> España.",
+    "description": "Reto simbólico Marruecos → España.",
     "totalDistanceMeters": 14400,
     "milestones": [
       { "name": "Salida", "distanceMeters": 1000, "emotionalMessage": "Primer kilómetro hacia el Estrecho." },
@@ -12,7 +12,7 @@
   },
   {
     "id": "madrid-valencia",
-    "name": "Madrid -> Valencia",
+    "name": "Madrid → Valencia",
     "description": "Ruta acumulada de larga duración.",
     "totalDistanceMeters": 355000,
     "milestones": [

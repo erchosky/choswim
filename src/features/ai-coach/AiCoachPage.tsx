@@ -63,8 +63,8 @@ export function AiCoachPage() {
         <Button onClick={generate} disabled={loading} icon={<Sparkles size={18} />}>Generar plan semanal</Button>
       </Card>
       <Card>
-        <div className="mb-3 flex items-center gap-2 text-app-accent"><Bot size={20} /><strong>Salida del entrenador</strong></div>
-        <pre className="whitespace-pre-wrap text-sm leading-6 text-app-text" aria-live="polite">{result || 'La IA corre en Cloud Functions. Si no hay OpenAI API, se usa modo local con reglas seguras.'}</pre>
+        <div className="mb-3 flex items-center gap-2 text-app-accent"><Bot size={20} /><strong>Tu plan</strong></div>
+        <div className="whitespace-pre-wrap text-sm leading-6 text-app-text" aria-live="polite">{result || 'Elige un objetivo y pulsa «Generar plan semanal». Sin clave de OpenAI verás un plan de ejemplo.'}</div>
       </Card>
     </div>
   );

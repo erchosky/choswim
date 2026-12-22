@@ -68,10 +68,10 @@
   --rgb-line: 173 205 215;
   --rgb-text: 6 35 48;
   --rgb-muted: 70 102 116;
-  --rgb-accent: 8 145 178;
-  --rgb-good: 5 150 105;
-  --rgb-warn: 180 83 9;
-  --rgb-danger: 225 29 72;
+  --rgb-accent: 14 116 144;
+  --rgb-good: 4 120 87;
+  --rgb-warn: 146 64 14;
+  --rgb-danger: 190 18 60;
 }
 
 body {
@@ -84,11 +84,26 @@ body {
   color: rgb(var(--rgb-text));
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+/* En la capa base: así las utilidades de tamaño de Tailwind sí se aplican a los botones. */
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--rgb-accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .safe-bottom {

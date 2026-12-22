@@ -8,7 +8,7 @@ import { calculateChallengeProgress, challengePercent } from '../../domain/chall
 import { DEFAULT_DISTANCE_ROUTES } from '../../domain/distance-equivalences/baseRoutes';
 import { getBestMatchingRoutes } from '../../domain/distance-equivalences/routeEquivalences';
 import { useDistanceRoutes, useUserSessions, useVisibleChallenges } from '../../services/queries';
-import { challengeDifficultyLabels } from '../../shared/constants/labels';
+import { challengeDifficultyLabels, challengeMetricLabels } from '../../shared/constants/labels';
 import { useAuthStore } from '../../store/authStore';
 
 export function ChallengesPage() {
@@ -46,7 +46,7 @@ export function ChallengesPage() {
                 <div className="rounded-lg bg-app-accent/12 p-2 text-app-accent"><Trophy size={20} /></div>
               </div>
               {routeTarget ? <p className="mb-3 rounded-lg border border-app-line bg-app-bg/45 p-3 text-sm text-app-muted">Objetivo por ruta: {routeTarget.phrase}</p> : null}
-              <ProgressBar value={percent} label={`${Math.round(current)} / ${challenge.targetValue} ${challenge.targetMetric}`} />
+              <ProgressBar value={percent} label={`${Math.round(current)} / ${challenge.targetValue} ${challengeMetricLabels[challenge.targetMetric]}`} />
               <div className="mt-4 flex gap-2"><Badge>{challengeDifficultyLabels[challenge.difficulty]}</Badge><Badge>+{challenge.rewardXP} XP</Badge></div>
             </Card>
           );
