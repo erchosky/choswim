@@ -76,7 +76,7 @@ export default defineConfig({
           if (id.includes('/firebase/') || id.includes('/@firebase/')) return 'firebase';
           if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/react-router')) return 'react';
           if (id.includes('/@tanstack/')) return 'query';
-          if (id.includes('/recharts/') || id.includes('/d3-')) return 'charts';
+          // recharts no lleva trozo propio: así viaja solo con la gráfica del panel y no con el acceso.
           return undefined;
         }
       }

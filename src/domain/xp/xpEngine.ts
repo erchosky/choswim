@@ -1,5 +1,3 @@
-import type { SwimSession } from '../../types/models';
-
 export interface XpInput {
   distanceMeters: number;
   activeTimeMinutes: number;
@@ -49,11 +47,3 @@ export function calculateXP(input: XpInput): XpBreakdown {
   };
 }
 
-export function getBestDistance(sessions: Pick<SwimSession, 'totalDistanceMeters'>[]): number {
-  return Math.max(0, ...sessions.map((session) => session.totalDistanceMeters));
-}
-
-export function getBestPace(sessions: Pick<SwimSession, 'pacePer100m'>[]): number | undefined {
-  const valid = sessions.map((session) => session.pacePer100m).filter((pace) => pace > 0);
-  return valid.length ? Math.min(...valid) : undefined;
-}
