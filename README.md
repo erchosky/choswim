@@ -58,7 +58,7 @@ Un buen primer recorrido es apuntar un entreno ficticio de 500 metros, repartirl
 ### 1. Requisitos
 
 - **Node.js 24** y npm 10 o superior. Con [nvm](https://github.com/nvm-sh/nvm): `nvm use` lee `.nvmrc`.
-- **Java 21** solo si vas a usar los emuladores de Firebase (paso 3). Por ejemplo [Eclipse Temurin](https://adoptium.net/).
+- **Java 25** solo si vas a usar los emuladores de Firebase (paso 3). Por ejemplo [Eclipse Temurin](https://adoptium.net/).
 - Para la app iOS: un Mac con Xcode 16 o superior y un iPhone físico (HealthKit no funciona en el simulador).
 
 ### 2. Descargar e instalar dependencias

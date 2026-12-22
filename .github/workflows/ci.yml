@@ -27,11 +27,11 @@ jobs:
             package-lock.json
             functions/package-lock.json
 
-      # Java 21 para el emulador de Firestore (tests de reglas).
+      # Java 25 para el emulador de Firestore (tests de reglas).
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Instalar dependencias
         run: |

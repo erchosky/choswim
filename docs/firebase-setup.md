@@ -41,4 +41,4 @@ Esto carga rangos en `appConfig/ranks`, retos base, planes y frases motivacional
 
 ## Emuladores locales
 
-Sin proyecto real: pon `VITE_USE_FIREBASE_EMULATORS=true` en `.env.local` y ejecuta `npm run emulators` (necesita Java 21). Usa el proyecto de demostración `demo-chooseswim`, que solo existe en local.
+Sin proyecto real: pon `VITE_USE_FIREBASE_EMULATORS=true` en `.env.local` y ejecuta `npm run emulators` (necesita Java 25). Usa el proyecto de demostración `demo-chooseswim`, que solo existe en local.
